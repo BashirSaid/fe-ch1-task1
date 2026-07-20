@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار الفصل العاشر — حقوق المستهلكين</title>
+  <link rel="icon" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-BqZABEae.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cbi4z6-6.css">
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <!-- splash screen -->
+  <div id="splash">
+    <div class="splash-inner">
+      <div class="splash-icon">🛡️</div>
+      <h1>اختبار الفصل العاشر</h1>
+      <p>حقوق المستهلكين — القوانين، الشكاوى وآليات الحماية</p>
+      <div class="splash-badge">7 أنشطة • 50 علامة</div>
+      <button class="btn btn-primary btn-pulse" id="startBtn">ابدأ الاختبار</button>
+      <div class="splash-meta">لمعلم: 1002061175@tzfonet.org.il</div>
+    </div>
+  </div>
+
+  <!-- main app -->
+  <div id="app" style="display:none">
+
+    <header>
+      <div class="header-bg"></div>
+      <div class="header-content">
+        <div class="header-top">
+          <span class="header-logo">🛡️</span>
+          <span class="header-title">اختبار الفصل العاشر</span>
+        </div>
+        <div class="header-progress">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+              <circle class="progress-track" cx="60" cy="60" r="52"/>
+              <circle class="progress-fill" id="progCircle" cx="60" cy="60" r="52"/>
+            </svg>
+            <span class="progress-text" id="progText">0%</span>
+          </div>
+          <div class="progress-info">
+            <span class="progress-label">تمت الإجابة</span>
+            <span class="progress-count" id="progCount">0 / 50</span>
+          </div>
+        </div>
+        <div class="header-wave"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z"/></svg></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- student card -->
+      <section class="card card-glow" id="studentCard">
+        <div class="card-shine"></div>
+        <h2>بياناتك</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label>الاسم الكامل <span class="req">*</span></label>
+            <input type="text" id="stName" placeholder="مثال: مجد أحمد" autocomplete="name">
+          </div>
+          <div class="field">
+            <label>الصف / الشعبة <span class="req">*</span></label>
+            <select id="stClass"><option value="">اختر صفك…</option></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- activities injected here -->
+      <div id="activities"></div>
+
+      <!-- finish card -->
+      <section class="card" id="finishCard">
+        <h2>🏁 إنهاء الاختبار</h2>
+        <p>راجع إجاباتك جيداً — بعد الإرسال لا يمكن التعديل.</p>
+        <button class="btn btn-primary btn-big" id="finishBtn">إنهاء الاختبار وإرسال إجاباتي للمعلم</button>
+      </section>
+
+      <!-- result -->
+      <div id="result" style="display:none">
+        <section class="card result-card">
+          <div class="result-ring" id="resultRing">
+            <div class="result-ring-inner">
+              <span class="result-score" id="finalScore">0</span>
+              <span class="result-of" id="scoreOf">من 50</span>
+            </div>
+          </div>
+          <ul class="result-list" id="scoreBreakdown"></ul>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="sendBtn">إعادة إرسال النتائج للمعلم</button>
+            <button class="btn btn-ghost" id="dlBtn">تحميل نسخة احتياطية</button>
+          </div>
+          <div class="result-verify" id="verifyCode"></div>
+        </section>
+      </div>
+
+      <button class="btn btn-danger" id="resetBtn">مسح الكل والبدء من جديد</button>
+    </main>
+
+    <footer>كتاب الثقافة المالية — الفصل العاشر: حقوق المستهلكين</footer>
+  </div>
+
+  <!-- toast -->
+  <div id="toast"></div>
+
+</body>
+</html>
